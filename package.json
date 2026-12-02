@@ -30,7 +30,7 @@
   "dependencies": {
     "@clerk/nextjs": "7.9.23",
     "@modelcontextprotocol/server": "2.4.0",
-    "@sentry/nextjs": "11.8.0",
+    "@sentry/nextjs": "11.17.0",
     "@neon/realtime": "0.1.1",
     "drizzle-orm": "^0.45.4",
     "lucide-react": "^1.66.0",
@@ -73,7 +73,7 @@
       "body-parser@>=2 <2.4.0": "2.4.0",
       "qs@>=6.7.0 <6.16.2": "6.17.0",
       "minimatch@<11.0.8": "11.0.8",
-      "@sentry/bundler-plugins@11.8.0>glob": "14.0.6",
+      "@sentry/bundler-plugins@11.17.0>glob": "14.0.6",
       "glob@14.0.6>path-scurry": "3.0.0",
       "eslint-plugin-react-hooks>zod": "4.6.6",
       "cross-spawn@>=7.0.0 <7.1.0": "7.1.0",
