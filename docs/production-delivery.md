@@ -28,6 +28,11 @@ Production and Preview call OpenRouter directly with their own server-only `OPEN
 
 Production delivery classifies public settings through the pinned `configNames` list; all other allowlisted values remain write-only Secrets. Vercel’s Require Separate Values policy stays enabled: real Production secrets must differ from non-production values. Existing variables are updated by their exact Production IDs. A legacy Secret explicitly listed as public configuration is replaced only in Production because Vercel cannot convert it to Config in place; Preview and Development rows are preserved. Provider responses and credential values are never logged. A failed sync holds deployment; rerun delivery after fixing the named key at its source.
 
+The Vercel Preview and Production application pools prefer `X25519MLKEM768`
+for TLS key exchange and offer `X25519` as a fallback. The pool preserves the
+connection URL's certificate and hostname verification settings. Local and CI
+database connections without TLS continue to use their existing configuration.
+
 ## Staging a prebuilt deployment
 
 Use **Actions → Production delivery → Run workflow → main** with **stage_prebuilt** selected to build and verify a Vercel deployment while production domains keep serving the live release. Leave the option clear for a production delivery.
