@@ -1,37 +1,8 @@
-import { checkServerIdentity, TLSSocket, type ConnectionOptions } from "node:tls";
 import { drizzle } from "drizzle-orm/node-postgres";
-import { Pool, type PoolClient, type PoolConfig } from "pg";
+import { Pool, type PoolConfig } from "pg";
 import { captureException } from "@sentry/nextjs";
 import { parseIntoClientConfig } from "pg-connection-string";
 import * as schema from "./schema.ts";
-
-function reportHybridTls(client: PoolClient) {
-  try {
-    const stream = client.connection.stream;
-    if (!(stream instanceof TLSSocket)) {
-      console.info("waxon-hybrid-rollout group=none hostnameVerified=false");
-      return;
-    }
-
-    const keyInfo = stream.getEphemeralKeyInfo();
-    const group = keyInfo && "name" in keyInfo && typeof keyInfo.name === "string" &&
-        /^[\w-]{1,48}$/.test(keyInfo.name)
-      ? keyInfo.name
-      : "unavailable";
-    const ssl = client.ssl as boolean | ConnectionOptions;
-    const options = typeof ssl === "object" ? ssl : undefined;
-    const rejectsInvalidCertificates = options?.rejectUnauthorized ??
-      (process.env.NODE_TLS_REJECT_UNAUTHORIZED !== "0");
-    const checksHostname = options?.checkServerIdentity === undefined ||
-      options.checkServerIdentity === checkServerIdentity;
-    const hostnameVerified = stream.authorized && rejectsInvalidCertificates && checksHostname &&
-      checkServerIdentity(client.host, stream.getPeerCertificate()) === undefined;
-
-    console.info(`waxon-hybrid-rollout group=${group} hostnameVerified=${hostnameVerified}`);
-  } catch {
-    console.info("waxon-hybrid-rollout group=unavailable hostnameVerified=unavailable");
-  }
-}
 
 function poolConfig(connectionString: string): PoolConfig {
   const target = process.env.VERCEL_ENV;
@@ -59,9 +30,6 @@ function createV2Client() {
   }
 
   const pool = new Pool(poolConfig(connectionString));
-  if (process.env.VERCEL_ENV === "production" || process.env.VERCEL_ENV === "preview") {
-    pool.once("connect", reportHybridTls);
-  }
   // pg replaces disconnected idle clients; report the error without terminating the process.
   pool.on("error", (error: Error) => {
     captureException(error, { tags: { component: "database-pool" } });
