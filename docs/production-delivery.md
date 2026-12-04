@@ -37,7 +37,7 @@ database connections without TLS continue to use their existing configuration.
 
 Use **Actions → Production delivery → Run workflow → main** with **stage_prebuilt** selected to build and verify a Vercel deployment while production domains keep serving the live release. Leave the option clear for a production delivery.
 
-Infisical Production owns the Sentry upload token. The build job uses the encrypted `SENTRY_AUTH_TOKEN` copy in the GitHub Production environment and confirms the source-map upload before deployment. Production runtime sync skips this build-only key. Refresh that copy after rotating the source token, then rerun delivery.
+GitHub Actions seals the source maps from the exact Production build and removes them from the prebuilt deployment. The trusted shared upload job reads the central Sentry upload token from Infisical and confirms that Sentry processed the bundle before Production promotion. The build receives only public Sentry configuration.
 
 The GitHub Production variable `VERCEL_PUBLIC_BUILD_OVERRIDES` holds the explicitly public build values whose Vercel rows are non-readable. Update the public copies when changing those frontend settings.
 
