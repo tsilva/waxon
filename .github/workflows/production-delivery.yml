@@ -99,10 +99,6 @@ jobs:
         run: node scripts/production-migrations.mjs
 
   publish:
-    permissions:
-      contents: read
-      actions: read
-      id-token: write
     needs: [deliver, migrate]
     if: >-
       (github.ref == 'refs/heads/main' &&
@@ -116,14 +112,13 @@ jobs:
         github.event.workflow_run.repository.id == github.repository_id &&
         github.event.workflow_run.head_repository.id == github.repository_id))) &&
       (always() && github.ref == 'refs/heads/main' && needs.deliver.result == 'success' && ((inputs.stage_prebuilt && needs.migrate.result == 'skipped') || (!inputs.stage_prebuilt && needs.migrate.result == 'success')))
-    uses: tsilva/.github/.github/workflows/production-sentry-fleet-prebuilt.yml@f201aa52fd38341a442cfd57744129c4dfc2114e
+    uses: tsilva/.github/.github/workflows/production-sentry-prebuilt.yml@main
     with:
       project_id: prj_wfpyQUxJK3cZKK3UbRmqnCAKfGrs
       project_name: waxon
       production_domains: '["waxon.tsilva.eu"]'
       public_environment: '["NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY","NEXT_PUBLIC_CLERK_SIGN_IN_URL","NEXT_PUBLIC_CLERK_SIGN_UP_URL","NEXT_PUBLIC_GOOGLE_ANALYTICS_ID","NEXT_PUBLIC_SENTRY_DSN","SENTRY_ORG","SENTRY_PROJECT"]'
-      inject_browser_maps: true
-      next_server_maps: true
       promote: ${{ !inputs.stage_prebuilt }}
     secrets:
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
