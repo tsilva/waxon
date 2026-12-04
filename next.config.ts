@@ -1,8 +1,27 @@
+import { isAbsolute, resolve } from "node:path";
+import { execFileSync } from "node:child_process";
 import { withSentryConfig } from "@sentry/nextjs/config";
 import type { NextConfig } from "next";
 import { withWorkflow } from "workflow/next";
 
+const handoffSourceMaps = process.env.SENTRY_MAP_HANDOFF === "true";
+
+async function injectServerDebugIds({ distDir }: { distDir: string }) {
+  const cli = process.env.SENTRY_HANDOFF_CLI;
+  if (!cli || !isAbsolute(cli)) {
+    throw new Error("Missing the verified Sentry CLI for the source-map handoff.");
+  }
+  execFileSync(cli, ["sourcemaps", "inject", "."], {
+    cwd: resolve(distDir, "server"),
+    env: { HOME: process.env.RUNNER_TEMP, NODE_ENV: "production" },
+    stdio: "inherit",
+  });
+}
+
 const nextConfig: NextConfig = {
+  productionBrowserSourceMaps: handoffSourceMaps,
+  ...(handoffSourceMaps ? { compiler: { runAfterProductionCompile: injectServerDebugIds } } : {}),
+  ...(handoffSourceMaps ? { turbopack: { debugIds: true } } : {}),
   devIndicators: false,
   distDir: process.env.NEXT_DEV_OUTPUT_DIR || ".next",
   htmlLimitedBots: /.*/,
@@ -49,15 +68,15 @@ const nextConfig: NextConfig = {
 const isHostedBuild = process.env.VERCEL === "1" && Boolean(process.env.VERCEL_DEPLOYMENT_ID);
 
 export default withSentryConfig(withWorkflow(nextConfig), {
-  useRunAfterProductionCompileHook: isHostedBuild ? undefined : false,
-  authToken: isHostedBuild ? process.env.SENTRY_AUTH_TOKEN : undefined,
+  useRunAfterProductionCompileHook: isHostedBuild && !handoffSourceMaps ? undefined : false,
+  authToken: isHostedBuild && !handoffSourceMaps ? process.env.SENTRY_AUTH_TOKEN : undefined,
   org: "tsilva",
   project: "waxon",
   silent: !process.env.CI,
   sourcemaps: {
-    disable: !isHostedBuild || !process.env.SENTRY_AUTH_TOKEN,
+    disable: handoffSourceMaps || !isHostedBuild || !process.env.SENTRY_AUTH_TOKEN,
   },
-  widenClientFileUpload: Boolean(process.env.SENTRY_AUTH_TOKEN),
+  widenClientFileUpload: !handoffSourceMaps && Boolean(process.env.SENTRY_AUTH_TOKEN),
   tunnelRoute: "/monitoring",
 
   webpack: {
