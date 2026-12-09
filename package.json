@@ -30,12 +30,13 @@
   "dependencies": {
     "@clerk/nextjs": "7.9.23",
     "@modelcontextprotocol/server": "2.4.0",
-    "@sentry/nextjs": "11.8.0",
+    "@sentry/nextjs": "11.17.0",
     "@neon/realtime": "0.1.1",
     "drizzle-orm": "^0.45.4",
     "lucide-react": "^1.66.0",
     "next": "16.4.5",
     "pg": "8.23.1",
+    "pg-connection-string": "2.14.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "ts-fsrs": "5.4.2",
@@ -72,10 +73,15 @@
       "zod@>=4 <4.6.6": "4.6.6",
       "body-parser@>=2 <2.4.0": "2.4.0",
       "qs@>=6.7.0 <6.16.2": "6.17.0",
-      "minimatch@<11.0.1": "11.0.1",
-      "@sentry/bundler-plugins@11.8.0>glob": "14.0.2",
-      "glob@14.0.2>path-scurry": "3.0.0",
-      "eslint-plugin-react-hooks>zod": "4.6.6"
+      "minimatch@<11.0.10": "11.0.10",
+      "@sentry/bundler-plugins@11.17.0>glob": "14.0.6",
+      "glob@14.0.6>path-scurry": "3.0.0",
+      "eslint-plugin-react-hooks>zod": "4.6.6",
+      "cross-spawn@>=7.0.0 <7.1.1": "7.1.1",
+      "glob@>=13.0.5 <14.0.6": "14.0.6",
+      "terser@>=5.0.0 <5.51.3": "5.51.3",
+      "ws@>=8.0.0 <8.23.0": "8.23.0",
+      "minimatch@>=7.4.0 <11.0.10": "11.0.10"
     }
   },
   "packageManager": "pnpm@10.33.0"

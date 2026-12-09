@@ -1,0 +1,16 @@
+diff --git a/build/cjs/core/glob.js b/build/cjs/core/glob.js
+--- a/build/cjs/core/glob.js
++++ b/build/cjs/core/glob.js
+@@ -1,3 +1,3 @@
+-let glob = require("glob");
++let glob = require("glob/raw");
+ // src/core/glob.ts
+ function globFiles(patterns, options) {
+diff --git a/build/esm/core/glob.js b/build/esm/core/glob.js
+--- a/build/esm/core/glob.js
++++ b/build/esm/core/glob.js
+@@ -1,3 +1,3 @@
+-import { glob } from "glob";
++import { glob } from "glob/raw";
+ // src/core/glob.ts
+ function globFiles(patterns, options) {

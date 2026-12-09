@@ -1,8 +1,26 @@
 import { drizzle } from "drizzle-orm/node-postgres";
-import { Pool } from "pg";
+import { Pool, type PoolConfig } from "pg";
 import { captureException } from "@sentry/nextjs";
 import { createVaultPool, validateDatabaseSession } from "../vault-pool.mjs";
+import { parseIntoClientConfig } from "pg-connection-string";
 import * as schema from "./schema.ts";
+
+function poolConfig(connectionString: string): PoolConfig {
+  const target = process.env.VERCEL_ENV;
+  if (target !== "production" && target !== "preview") return { connectionString };
+
+  // Passing a connectionString alongside SSL options lets pg replace the SSL object.
+  const config = parseIntoClientConfig(connectionString);
+  if (!config.ssl) return { connectionString };
+
+  return {
+    ...config,
+    ssl: {
+      ...(config.ssl === true ? {} : config.ssl),
+      ecdhCurve: "X25519MLKEM768:X25519",
+    },
+  };
+}
 
 function createV2Client() {
   if (process.env.WAXON_DATABASE_TRANSPORT !== undefined) {
@@ -16,7 +34,7 @@ function createV2Client() {
     throw new Error("DATABASE_URL or DATABASE_URL_UNPOOLED is required");
   }
 
-  const pool = new Pool({ connectionString });
+  const pool = new Pool(poolConfig(connectionString));
   // pg replaces disconnected idle clients; report the error without terminating the process.
   pool.on("error", (error: Error) => {
     captureException(error, { tags: { component: "database-pool" } });
