@@ -1,9 +1,14 @@
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 import { captureException } from "@sentry/nextjs";
+import { createVaultPool, validateDatabaseSession } from "../vault-pool.mjs";
 import * as schema from "./schema.ts";
 
 function createV2Client() {
+  if (process.env.WAXON_DATABASE_TRANSPORT !== undefined) {
+    const pool = createVaultPool(validateDatabaseSession());
+    return { pool, db: drizzle(pool, { schema }) };
+  }
   const connectionString =
     process.env.DATABASE_URL ?? process.env.DATABASE_URL_UNPOOLED;
 

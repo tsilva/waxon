@@ -1,6 +1,6 @@
 import {
   browserAcceptanceTestLearner,
-} from "@/app/lib/browserAcceptanceIdentity";
+} from "./browserAcceptanceIdentity.ts";
 
 export const BROWSER_SMOKE_CORRECT_TOKEN = "browser-smoke-correct-token";
 

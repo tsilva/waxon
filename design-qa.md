@@ -49,7 +49,7 @@ Tested in the native Codex in-app browser using the learner's signed-in producti
 
 ## Code validation and limits
 
-- `pnpm typecheck`, `pnpm lint`, and `keyenv run -- pnpm build` passed.
+- `pnpm typecheck`, `pnpm lint`, and `pnpm build` passed with the configured environment.
 - New contract assertions passed for an empty learner, a learner with a newly added question, and a learner whose bank contains only flagged questions.
 - The full test run was not green: 162 tests reported, 155 pass, 6 failures including a parent suite, 1 skip. Scheduling, stale migration expectations, and the Library footer assertion also failed on untouched main. A correction-chain assertion failed in the changed tree but passed on baseline repeats; its cause remains unresolved, and its implementation was not changed here. Logs are retained in the evidence folder. This report passes the welcome design and tested navigation, not the entire application's behavior.
 - Bank creation submission, populated Review, and answer evaluation were not exercised on the production account. Those are outside this empty-state change's live browser checks.

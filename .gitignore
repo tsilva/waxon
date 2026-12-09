@@ -24,5 +24,10 @@ data/questions.sqlite-*
 /.swc
 /INBOX.md
 /.local/repo-inbox/
+
 /.internal/
-/.runbox.yaml
+/scripts/infisical/mcp/.venv/
+
+/.tsconfig.vault-local-*.json
+
+/.workflow-local/

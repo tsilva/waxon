@@ -23,7 +23,7 @@ import urllib.request
 
 ROOT = Path(__file__).resolve().parents[2]
 DOMAIN = "https://app.infisical.com"
-CLI = Path.home() / ".config/infisical/cli/0.44.13/infisical"
+CLI = Path.home() / ".config/infisical/cli/0.45.14/infisical"
 CA = Path.home() / ".config/infisical/agent-vault-ca.pem"
 FINGERPRINT = "SHA256:37:B2:E0:81:45:EC:C0:58:46:2E:D1:2F:E1:2B:E6:AE:2B:78:B1:B3:F0:21:CD:8F:EC:54:CC:30:2D:36:9E:37"
 NATIVE_PROJECT = "e1b073e7-bd52-46c9-bd69-5241202680ee"

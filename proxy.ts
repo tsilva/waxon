@@ -36,6 +36,14 @@ export default function proxy(
 ) {
   const [request] = args;
 
+  if (process.env.WAXON_LOCAL_VAULT === "1" && (
+    request.nextUrl.pathname.startsWith("/api/mcp")
+    || request.nextUrl.pathname.includes("/realtime")
+    || (request.nextUrl.pathname.startsWith("/api/") && !["GET", "HEAD", "OPTIONS"].includes(request.method))
+  )) {
+    return NextResponse.json({ error: "This service is outside the local database/sign-in profile" }, { status: 503 });
+  }
+
   if (request.nextUrl.pathname === "/") {
     if (isLocalTestAuthEnabled()) {
       return NextResponse.redirect(new URL("/review", request.url));
