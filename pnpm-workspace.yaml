@@ -1,32 +1,9 @@
 packages:
   - .
 
-minimumReleaseAge: 10080
+minimumReleaseAge: 1440
 blockExoticSubdeps: true
 
-minimumReleaseAgeExclude:
-  # Owner-approved exact security update on 2026-12-02.
-  - cross-spawn@7.1.0
-  # November 2026 security release. Remove this exact group once normally eligible.
-  - '@next/env@16.4.5'
-  - '@next/eslint-plugin-next@16.4.5'
-  - '@next/swc-darwin-arm64@16.4.5'
-  - '@next/swc-darwin-x64@16.4.5'
-  - '@next/swc-linux-arm64-gnu@16.4.5'
-  - '@next/swc-linux-arm64-musl@16.4.5'
-  - '@next/swc-linux-x64-gnu@16.4.5'
-  - '@next/swc-linux-x64-musl@16.4.5'
-  - '@next/swc-win32-arm64-msvc@16.4.5'
-  - '@next/swc-win32-x64-msvc@16.4.5'
-  - 'eslint-config-next@16.4.5'
-  - 'next@16.4.5'
-  - source-map-js@1.2.2
-  # Exact security patch approved on 2026-10-27.
-  - body-parser@2.4.0
-  # Exact security patches approved on 2026-11-03.
-  - minimatch@11.0.1
-  - glob@14.0.2
-  - path-scurry@3.0.0
 
 patchedDependencies:
   # Use glob/raw so Sentry loads the patched minimatch outside glob's bundle.
