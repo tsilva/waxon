@@ -42,3 +42,12 @@ GitHub Actions seals the source maps from the exact Production build and removes
 The GitHub Production variable `VERCEL_PUBLIC_BUILD_OVERRIDES` holds the explicitly public build values whose Vercel rows are non-readable. Update the public copies when changing those frontend settings.
 
 A separate GitHub Production job checks the Drizzle history in a read-only transaction and applies pending migrations before normal delivery. It is the only job that uses the encrypted GitHub copy of `DATABASE_URL_UNPOOLED`. Refresh that copy after rotation in Infisical Production. Staging and compilation have no database credential. The optional semantic-tag backfill remains a separate operator command.
+
+## Documentation-only changes
+
+CI still runs on `main`. Before automatic delivery, GitHub compares the candidate
+with the previous successful automatic run. Changes confined to Markdown under
+`docs/` and the root documentation files listed in the workflow skip deployment.
+The check considers both names of a renamed file. Mixed changes, missing history,
+divergent commits and comparisons of 300 or more files follow normal delivery.
+Manual and secret-change dispatches still require successful CI and bypass this filter.
