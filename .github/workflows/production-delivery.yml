@@ -174,7 +174,7 @@ jobs:
         github.event.workflow_run.repository.id == github.repository_id &&
         github.event.workflow_run.head_repository.id == github.repository_id))) &&
       (always() && github.ref == 'refs/heads/main' && needs.deliver.result == 'success' && ((inputs.stage_prebuilt && needs.migrate.result == 'skipped') || (!inputs.stage_prebuilt && needs.migrate.result == 'success')))
-    uses: tsilva/.github/.github/workflows/production-sentry-fleet-prebuilt.yml@c1ffc9df7375af1128910a069a0d1262e138546f
+    uses: tsilva/.github/.github/workflows/production-sentry-fleet-prebuilt.yml@2317c4214dd7b572d669dd4bcdf747e919f5001d
     with:
       project_id: prj_wfpyQUxJK3cZKK3UbRmqnCAKfGrs
       project_name: waxon
