@@ -1,5 +1,124 @@
 {
   "version": 1,
+  "productionVariableExceptions": {
+    "prj_wfpyQUxJK3cZKK3UbRmqnCAKfGrs": {
+      "NEON_PROD_AWS_ACCESS_KEY_ID": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/waxon/blob/0947818d6c287338c6cca13b2aed93f71aa12f1a/docs/production-delivery.md"
+      },
+      "NEON_PROD_AWS_ENDPOINT_URL_S3": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/waxon/blob/0947818d6c287338c6cca13b2aed93f71aa12f1a/docs/production-delivery.md"
+      },
+      "NEON_PROD_AWS_REGION": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/waxon/blob/0947818d6c287338c6cca13b2aed93f71aa12f1a/docs/production-delivery.md"
+      },
+      "NEON_PROD_AWS_SECRET_ACCESS_KEY": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/waxon/blob/0947818d6c287338c6cca13b2aed93f71aa12f1a/docs/production-delivery.md"
+      },
+      "NEON_PROD_DATABASE_URL": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/waxon/blob/0947818d6c287338c6cca13b2aed93f71aa12f1a/docs/production-delivery.md"
+      },
+      "NEON_PROD_DATABASE_URL_UNPOOLED": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/waxon/blob/0947818d6c287338c6cca13b2aed93f71aa12f1a/docs/production-delivery.md"
+      },
+      "NEON_PROD_NEON_AI_GATEWAY_BASE_URL": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/waxon/blob/0947818d6c287338c6cca13b2aed93f71aa12f1a/docs/production-delivery.md"
+      },
+      "NEON_PROD_NEON_AI_GATEWAY_TOKEN": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/waxon/blob/0947818d6c287338c6cca13b2aed93f71aa12f1a/docs/production-delivery.md"
+      },
+      "NEON_PROD_NEON_DATA_API_URL": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/waxon/blob/0947818d6c287338c6cca13b2aed93f71aa12f1a/docs/production-delivery.md"
+      },
+      "NEON_PROD_NEON_PROJECT_ID": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/waxon/blob/0947818d6c287338c6cca13b2aed93f71aa12f1a/docs/production-delivery.md"
+      },
+      "NEON_PROD_PGDATABASE": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/waxon/blob/0947818d6c287338c6cca13b2aed93f71aa12f1a/docs/production-delivery.md"
+      },
+      "NEON_PROD_PGHOST": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/waxon/blob/0947818d6c287338c6cca13b2aed93f71aa12f1a/docs/production-delivery.md"
+      },
+      "NEON_PROD_PGHOST_UNPOOLED": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/waxon/blob/0947818d6c287338c6cca13b2aed93f71aa12f1a/docs/production-delivery.md"
+      },
+      "NEON_PROD_PGPASSWORD": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/waxon/blob/0947818d6c287338c6cca13b2aed93f71aa12f1a/docs/production-delivery.md"
+      },
+      "NEON_PROD_PGUSER": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/waxon/blob/0947818d6c287338c6cca13b2aed93f71aa12f1a/docs/production-delivery.md"
+      },
+      "NEON_PROD_POSTGRES_DATABASE": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/waxon/blob/0947818d6c287338c6cca13b2aed93f71aa12f1a/docs/production-delivery.md"
+      },
+      "NEON_PROD_POSTGRES_HOST": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/waxon/blob/0947818d6c287338c6cca13b2aed93f71aa12f1a/docs/production-delivery.md"
+      },
+      "NEON_PROD_POSTGRES_PASSWORD": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/waxon/blob/0947818d6c287338c6cca13b2aed93f71aa12f1a/docs/production-delivery.md"
+      },
+      "NEON_PROD_POSTGRES_PRISMA_URL": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/waxon/blob/0947818d6c287338c6cca13b2aed93f71aa12f1a/docs/production-delivery.md"
+      },
+      "NEON_PROD_POSTGRES_URL": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/waxon/blob/0947818d6c287338c6cca13b2aed93f71aa12f1a/docs/production-delivery.md"
+      },
+      "NEON_PROD_POSTGRES_URL_NON_POOLING": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/waxon/blob/0947818d6c287338c6cca13b2aed93f71aa12f1a/docs/production-delivery.md"
+      },
+      "NEON_PROD_POSTGRES_URL_NO_SSL": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/waxon/blob/0947818d6c287338c6cca13b2aed93f71aa12f1a/docs/production-delivery.md"
+      },
+      "NEON_PROD_POSTGRES_USER": {
+        "type": "secret",
+        "source": "Neon integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/waxon/blob/0947818d6c287338c6cca13b2aed93f71aa12f1a/docs/production-delivery.md"
+      }
+    }
+  },
   "websites": {
     "waxon.tsilva.eu": {
       "url": "https://waxon.tsilva.eu/",
