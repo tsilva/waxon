@@ -51,3 +51,41 @@ with the previous successful automatic run. Changes confined to Markdown under
 The check considers both names of a renamed file. Mixed changes, missing history,
 divergent commits and comparisons of 300 or more files follow normal delivery.
 Manual and secret-change dispatches still require successful CI and bypass this filter.
+
+## Provider-managed Production bindings
+
+The owner approved the following exceptions for this project's Production
+environment on 2026-12-16. The integration owns provisioning and rotation.
+Keep these bindings outside the Infisical sync. Review any new key or change
+of scope separately. The approval covers only the names listed here.
+
+### Neon
+
+Vercel's Neon integration supplies these Production-only bindings. Treat the
+entire set as private, including connection metadata bundled with credentials.
+The application’s unprefixed database credentials remain under Infisical
+delivery. The integration owns only the prefixed aliases below.
+
+- `NEON_PROD_AWS_ACCESS_KEY_ID`
+- `NEON_PROD_AWS_ENDPOINT_URL_S3`
+- `NEON_PROD_AWS_REGION`
+- `NEON_PROD_AWS_SECRET_ACCESS_KEY`
+- `NEON_PROD_DATABASE_URL`
+- `NEON_PROD_DATABASE_URL_UNPOOLED`
+- `NEON_PROD_NEON_AI_GATEWAY_BASE_URL`
+- `NEON_PROD_NEON_AI_GATEWAY_TOKEN`
+- `NEON_PROD_NEON_DATA_API_URL`
+- `NEON_PROD_NEON_PROJECT_ID`
+- `NEON_PROD_PGDATABASE`
+- `NEON_PROD_PGHOST`
+- `NEON_PROD_PGHOST_UNPOOLED`
+- `NEON_PROD_PGPASSWORD`
+- `NEON_PROD_PGUSER`
+- `NEON_PROD_POSTGRES_DATABASE`
+- `NEON_PROD_POSTGRES_HOST`
+- `NEON_PROD_POSTGRES_PASSWORD`
+- `NEON_PROD_POSTGRES_PRISMA_URL`
+- `NEON_PROD_POSTGRES_URL`
+- `NEON_PROD_POSTGRES_URL_NON_POOLING`
+- `NEON_PROD_POSTGRES_URL_NO_SSL`
+- `NEON_PROD_POSTGRES_USER`
