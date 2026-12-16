@@ -41,7 +41,17 @@ GitHub Actions seals the source maps from the exact Production build and removes
 
 The GitHub Production variable `VERCEL_PUBLIC_BUILD_OVERRIDES` holds the explicitly public build values whose Vercel rows are non-readable. Update the public copies when changing those frontend settings.
 
-A separate GitHub Production job checks the Drizzle history in a read-only transaction and applies pending migrations before normal delivery. It is the only job that uses the encrypted GitHub copy of `DATABASE_URL_UNPOOLED`. Refresh that copy after rotation in Infisical Production. Staging and compilation have no database credential. The optional semantic-tag backfill remains a separate operator command.
+The pinned shared migration job reads only `DATABASE_URL_UNPOOLED` from Waxon
+Production in Infisical through GitHub OIDC. Rotate it in Infisical. No GitHub
+database secret is required. The job checks the exact main commit's Drizzle
+journal and SQL against the [reviewed migration manifest](https://github.com/tsilva/.github/blob/82487b4b54ae7d5580711e3877f1d89965b866fa/.github/actions/production-delivery/README.md#waxon-database-migrations).
+It verifies the ledger in a read-only transaction and applies reviewed pending
+migrations before publication. For new migrations, review the SQL, extend the
+shared manifest and authorize its new workflow SHA before adopting the matching
+pin here. A missing baseline or divergent history stops delivery. Staging and
+compilation receive no database credential.
+
+The optional semantic-tag backfill remains a separate operator command.
 
 ## Documentation-only changes
 
