@@ -110,9 +110,9 @@ jobs:
       contents: read
       actions: read
       id-token: write
-    uses: tsilva/.github/.github/workflows/production-runtime-sync.yml@a160737d516e003eb882635058702e6ee89abce1
-    secrets:
-      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+    uses: tsilva/.github/.github/workflows/vercel-fleet.yml@05a452b5f5ca0ad5fff9d41779aa242144094385
+    with:
+      operation: sync
 
   migrate:
     name: Verify and apply pending Waxon migrations
@@ -155,7 +155,7 @@ jobs:
         github.event.workflow_run.repository.id == github.repository_id &&
         github.event.workflow_run.head_repository.id == github.repository_id))) &&
       (always() && github.ref == 'refs/heads/main' && needs.deliver.result == 'success' && ((inputs.stage_prebuilt && needs.migrate.result == 'skipped') || (!inputs.stage_prebuilt && needs.migrate.result == 'success')))
-    uses: tsilva/.github/.github/workflows/production-sentry-fleet-prebuilt.yml@c1ffc9df7375af1128910a069a0d1262e138546f
+    uses: tsilva/.github/.github/workflows/broker-sentry.yml@05a452b5f5ca0ad5fff9d41779aa242144094385
     with:
       project_id: prj_wfpyQUxJK3cZKK3UbRmqnCAKfGrs
       project_name: waxon
@@ -164,5 +164,3 @@ jobs:
       inject_browser_maps: true
       next_server_maps: true
       promote: ${{ !inputs.stage_prebuilt }}
-    secrets:
-      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
