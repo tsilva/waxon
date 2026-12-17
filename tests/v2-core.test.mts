@@ -125,6 +125,41 @@ test("default quality assessment rejects known defects and accepts clear recall"
   }
 });
 
+test("a recall question can end with response instructions", () => {
+  for (const prompt of [
+    "Given equally spaced observations `[10, 12, 14, 16]`, what are the next three predictions from the endpoint-drift baseline? Give the predictions and the change per step.",
+    "What are the next three endpoint-drift forecasts for `[10, 12, 14, 16]`?\nShow your calculation. Explain your reasoning.",
+    "观测值为 `[10, 12, 14, 16]`，端点漂移法的下三个预测值是多少？请说明计算过程。",
+  ]) {
+    const input = normalizeQuestionInput({
+      prompt,
+      referenceAnswer: "The change is (16 - 10) / 3 = 2 per step, giving [18, 20, 22].",
+    });
+    assert.deepEqual(
+      assessQuestionQuality({ ...input, target: input.prompt }),
+      { outcome: "pass", reasons: [] },
+      prompt,
+    );
+  }
+});
+
+test("instructions cannot hide a missing question or other quality defects", () => {
+  for (const [prompt, referenceAnswer, reason] of [
+    ["The forecast is linear. Show your calculation.", "A constant increase.", "not_recall_oriented"],
+    ["The URL ends in `?page=2`. Explain.", "Page two.", "not_recall_oriented"],
+    ["The expression is `x ? y : z`. Explain.", "A conditional.", "not_recall_oriented"],
+    ["What color is it? Answer in one word.", "Blue.", "not_self_contained"],
+    ["What is a worker process? Give a definition.", "A process.", "not_answerable"],
+    ["What is inertia? Refer to the diagram.", "Resistance to acceleration.", "not_self_contained"],
+  ]) {
+    assert.deepEqual(
+      assessQuestionQuality({ prompt, referenceAnswer, target: prompt }),
+      { outcome: "fail", reasons: [reason] },
+      prompt,
+    );
+  }
+});
+
 test("Answer Grades alone produce progressive and adaptive intervals", () => {
   const hard = applyFsrsGrade({ memory: null, grade: "hard", now });
   const first = applyFsrsGrade({

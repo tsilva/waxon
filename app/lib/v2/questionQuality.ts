@@ -93,6 +93,10 @@ export function assessQuestionQuality(input: {
   target: string;
 }): QuestionQualityAssessment {
   const prompt = input.prompt.trim();
+  // Response instructions may follow the question. Keep checking the full
+  // prompt too, since the instructions can introduce quality defects.
+  const [question] = prompt.split(/(?<=\S\?)\s+|(?<=？)/u, 1);
+  const promptAndQuestion = question === prompt ? [prompt] : [prompt, question];
   const answer = input.referenceAnswer.trim();
   const target = input.target.trim();
   const reasons: string[] = [];
@@ -100,10 +104,10 @@ export function assessQuestionQuality(input: {
   if (!prompt) {
     reasons.push("missing_prompt");
   } else {
-    if (prompt.length < 8) {
+    if (question.length < 8) {
       reasons.push("prompt_too_vague");
     }
-    if (!/[?？:]$/u.test(prompt)) {
+    if (!/[?？:]$/u.test(question)) {
       reasons.push("not_recall_oriented");
     }
     if (BROAD_PATTERNS.some((pattern) => pattern.test(prompt))) {
@@ -113,7 +117,9 @@ export function assessQuestionQuality(input: {
       reasons.push("leading_prompt");
     }
     if (
-      CONTEXT_DEPENDENT_PATTERNS.some((pattern) => pattern.test(prompt))
+      CONTEXT_DEPENDENT_PATTERNS.some((pattern) =>
+        promptAndQuestion.some((text) => pattern.test(text)),
+      )
     ) {
       reasons.push("not_self_contained");
     }
@@ -123,7 +129,7 @@ export function assessQuestionQuality(input: {
     reasons.push("missing_answer_standard");
   } else if (
     UNANSWERABLE_STANDARD_PATTERNS.some((pattern) => pattern.test(answer)) ||
-    answerOnlyRestatesPrompt(prompt, answer)
+    promptAndQuestion.some((text) => answerOnlyRestatesPrompt(text, answer))
   ) {
     reasons.push("not_answerable");
   }

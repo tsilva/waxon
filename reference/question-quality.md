@@ -17,6 +17,8 @@ A candidate that lacks a usable Prompt, Answer Standard, or Recall Target is str
 
 ## Authoring guidance
 
+A recall question may end with response instructions such as “Show your calculation.” or “Explain your reasoning.” The question must still be self-contained, and the instructions must preserve the same Recall Target without giving away the answer.
+
 An optimal Question is concise, precise, readable, and complete. Include only context that changes the answer; omit boilerplate, source labels, broad topic labels, and hints. Preserve important terms, constraints, examples, notation, names, dates, places, and expected detail.
 
 Use Markdown formatting when it improves readability. Format mathematical variables, shapes, equations, and formulas as inline math with `$...$`; for example: `If $A$ has shape $m \times n$ and $B$ has shape $n \times p$, what is the shape of $AB$?` Format code, commands, API names, and literal strings with backticks. Do not leave dense technical notation as plain prose when Markdown or formula formatting would make the target clearer.
