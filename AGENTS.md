@@ -57,3 +57,12 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Normal commands use the configured server environment. Keep credentials server-only and out of logs, browser bundles and committed files. Preserve separate Production delivery and all transport permission checks. Read-only migration audits must inspect only permissions and the migration ledger; never apply migrations or read application rows. Provisioning requires explicit administrative review before credential reads or infrastructure changes.
 
 MCP imports require approval of the exact content, duplicate checks and stable idempotency keys. A connection does not authorize importing questions or deleting candidates.
+
+## Private development log
+
+<!-- private-devlogs:enabled -->
+During authorized work on review performance and grading reliability,
+silently record meaningful decisions, setbacks and verified outcomes as they happen.
+Follow the sibling checkout's `../private-devlogs/AGENTS.md` from this Git root.
+Skip read-only and routine work. If the private checkout is absent, skip capture.
+Keep logs out of this project's Git history.
