@@ -99,3 +99,15 @@ delivery. The integration owns only the prefixed aliases below.
 - `NEON_PROD_POSTGRES_URL_NON_POOLING`
 - `NEON_PROD_POSTGRES_URL_NO_SSL`
 - `NEON_PROD_POSTGRES_USER`
+
+## Cloudflare delivery
+
+The public page allowlist is `/`, `/privacy-policy`, `/terms-and-conditions`. Use a 24-hour Cloudflare
+lifetime with browser revalidation only after enabling the shared cache contract.
+Sessions, authentication, library, review, admin and API routes bypass shared caching.
+
+Keep local and initial builds on the origin. Only the registered publisher sets
+`NEXT_R2=true` to serve immutable Next bundles from `https://assets-waxon.tsilva.eu`.
+Verify the staged release and every published object before promotion. After
+promotion or rollback, purge only the application hostname and check the new
+release marker, cache hits, asset URLs and private request bypasses.

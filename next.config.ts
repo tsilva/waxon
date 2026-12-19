@@ -19,6 +19,9 @@ async function injectServerDebugIds({ distDir }: { distDir: string }) {
 }
 
 const nextConfig: NextConfig = {
+  ...(process.env.NEXT_R2 === "true"
+    ? { assetPrefix: "https://assets-waxon.tsilva.eu/site-assets/next" }
+    : {}),
   productionBrowserSourceMaps: handoffSourceMaps,
   ...(handoffSourceMaps ? { compiler: { runAfterProductionCompile: injectServerDebugIds } } : {}),
   ...(handoffSourceMaps ? { turbopack: { debugIds: true } } : {}),
