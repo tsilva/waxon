@@ -1,7 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import studyCards from "@/public/review/first-question-cards.png";
 
 export function ReviewWelcome() {
   return (
@@ -12,7 +11,9 @@ export function ReviewWelcome() {
         className="review-welcome-art"
         loading="eager"
         sizes="240px"
-        src={studyCards}
+        src="/review/first-question-cards.b8655bf74fe0.png"
+        width={1536}
+        height={1024}
       />
       <p className="review-welcome-kicker">A place for what you learn</p>
       <h2 className="review-welcome-title">

@@ -45,6 +45,12 @@ const nextConfig: NextConfig = {
 
     return config;
   },
+  async rewrites() {
+    return [{
+      source: "/review/first-question-cards.png",
+      destination: "/review/first-question-cards.b8655bf74fe0.png",
+    }];
+  },
   async headers() {
     return [
       {
@@ -54,6 +60,12 @@ const nextConfig: NextConfig = {
             key: "Cache-Control",
             value: "public, max-age=31536000, immutable",
           },
+        ],
+      },
+      {
+        source: "/review/first-question-cards.b8655bf74fe0.png",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
         ],
       },
       {
