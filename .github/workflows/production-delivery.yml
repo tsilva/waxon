@@ -37,7 +37,7 @@ jobs:
       contents: read
       actions: read
       id-token: write
-    uses: tsilva/.github/.github/workflows/cache-contract.yml@f202c7b46fa13a9e0ce629986ef35ef3db72a2e6
+    uses: tsilva/.github/.github/workflows/cache-contract.yml@e51d3b38eb48591c8d10353cb571998a6a7d8e5d
     with:
       audit: ${{ github.event_name == 'schedule' || inputs.cache_audit == true }}
 
@@ -131,7 +131,7 @@ jobs:
       contents: read
       actions: read
       id-token: write
-    uses: tsilva/.github/.github/workflows/vercel-fleet.yml@f202c7b46fa13a9e0ce629986ef35ef3db72a2e6
+    uses: tsilva/.github/.github/workflows/vercel-fleet.yml@e51d3b38eb48591c8d10353cb571998a6a7d8e5d
     with:
       operation: sync
 
@@ -176,7 +176,7 @@ jobs:
         github.event.workflow_run.repository.id == github.repository_id &&
         github.event.workflow_run.head_repository.id == github.repository_id))) &&
       (always() && github.ref == 'refs/heads/main' && needs.deliver.result == 'success' && ((inputs.stage_prebuilt && needs.migrate.result == 'skipped') || (!inputs.stage_prebuilt && needs.migrate.result == 'success')))
-    uses: tsilva/.github/.github/workflows/broker-next.yml@f202c7b46fa13a9e0ce629986ef35ef3db72a2e6
+    uses: tsilva/.github/.github/workflows/broker-next.yml@e51d3b38eb48591c8d10353cb571998a6a7d8e5d
     with:
       cache-contract: true
       full-handoff: true
@@ -194,4 +194,4 @@ jobs:
     permissions:
       actions: read
       id-token: write
-    uses: tsilva/.github/.github/workflows/refresh-public-pages.yml@f202c7b46fa13a9e0ce629986ef35ef3db72a2e6
+    uses: tsilva/.github/.github/workflows/refresh-public-pages.yml@e51d3b38eb48591c8d10353cb571998a6a7d8e5d
