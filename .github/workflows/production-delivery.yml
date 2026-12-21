@@ -136,7 +136,7 @@ jobs:
       contents: read
       actions: read
       id-token: write
-    uses: tsilva/.github/.github/workflows/production-delivery.yml@82487b4b54ae7d5580711e3877f1d89965b866fa
+    uses: tsilva/.github/.github/workflows/production-delivery.yml@0fe5660cbfb9aa3b9f701ea30fbdc08b6e043416
     with:
       waxon_migrations_only: true
 
