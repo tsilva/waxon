@@ -5,6 +5,7 @@ import { JSDOM } from "jsdom";
 
 const dom = new JSDOM("<!doctype html><html><body><div id='root'></div></body></html>", {
   url: "http://localhost/review",
+  pretendToBeVisual: true,
 });
 for (const name of ["document", "HTMLElement", "Node", "navigator"] as const) {
   Object.defineProperty(globalThis, name, {
@@ -29,7 +30,9 @@ const { AppViewCacheProvider, useAppViewCache } = await import(
 );
 type ViewCache = ReturnType<typeof useAppViewCache>;
 
-test("the authenticated view cache deduplicates preloads and keys drafts to questions", async () => {
+test("the authenticated view cache deduplicates preloads and keys drafts to questions", async (t) => {
+  let now = Date.now();
+  t.mock.method(Date, "now", () => now);
   const requests: string[] = [];
   let adminRequestFails = false;
   const library = {
@@ -158,6 +161,35 @@ test("the authenticated view cache deduplicates preloads and keys drafts to ques
   await mountedCache.preloadReview();
   assert.deepEqual(mountedCache.readReview(), review);
 
+  const baseline = requests.length;
+  const warm = () => Promise.all([mountedCache.preloadReview(), mountedCache.preloadLibrary()]);
+  now += 59_999;
+  await warm();
+  await warm();
+  assert.equal(requests.length, baseline, "fresh navigation does not refetch either view");
+  mountedCache.writeLibraryView({ filter: "all", search: "one", tagIds: ["two"] });
+  await warm();
+  assert.deepEqual(requests.slice(baseline), ["/api/v2/library?search=one&tag=two"]);
+  mountedCache.writeLibraryView({ filter: "all", search: "", tagIds: [] });
+  now += 1;
+  await warm();
+  assert.deepEqual(requests.slice(baseline + 1), [
+    "/api/v2/review/queue?questionId=question-1", "/api/v2/library",
+  ]);
+  await Promise.all([mountedCache.refreshReview(), mountedCache.refreshLibrary()]);
+  assert.equal(requests.length, baseline + 5, "explicit refresh still requests fresh data");
+  mountedCache.invalidateLearningViews();
+  Object.defineProperty(document, "visibilityState", { configurable: true, value: "hidden" });
+  try {
+    await warm();
+    assert.equal(requests.length, baseline + 5);
+  } finally {
+    Reflect.deleteProperty(document, "visibilityState");
+  }
+  await warm();
+  assert.equal(requests.length, baseline + 7);
+  assert.equal(mountedCache.readReviewDraft("question-1"), "My unfinished answer");
+
   await act(async () => root.unmount());
 });
 
@@ -253,8 +285,10 @@ test("late Review responses cannot replace navigation or survive a mutation inva
   mounted.writeReviewDraft("current", "Keep my draft");
   const stale = mounted.refreshReview({ questionId: "old" });
   const newest = mounted.refreshReview({ questionId: "current" });
+  const speculative = mounted.preloadReview();
+  assert.equal(pending.length, 2, "preloading cannot start a competing queue request");
   pending[1](response("current")); await newest;
-  pending[0](response("old")); await stale;
+  pending[0](response("old")); await Promise.all([stale, speculative]);
   assert.equal(mounted.readReview()?.question?.questionId, "current");
 
   const beforeMutation = mounted.refreshReview();

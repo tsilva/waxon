@@ -500,13 +500,16 @@ export default function LibraryPageClient() {
     if (cached) {
       hasRenderedDataRef.current = true;
       setData(cached);
+      setError(null);
       setLoading(false);
+      return;
     }
 
     const timer = window.setTimeout(async () => {
       if (!hasRenderedDataRef.current) setLoading(true);
       try {
-        const result = await viewCache.refreshLibrary(activeView);
+        // The route preload may have completed during the search debounce.
+        const result = viewCache.readLibrary(activeView) ?? await viewCache.refreshLibrary(activeView);
         if (cancelled) return;
         hasRenderedDataRef.current = true;
         setData(result);

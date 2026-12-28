@@ -128,6 +128,7 @@ export function AppViewCacheProvider({ children }: { children: ReactNode }) {
   const readReview = useCallback(() => Date.now() - reviewUpdatedRef.current < 60_000 ? reviewRef.current : null, []);
   const writeReview = useCallback((data: V2ReviewQueueResponse) => {
     ++reviewVersionRef.current;
+    reviewRequestsRef.current.clear();
     reviewUpdatedRef.current = Date.now();
     reviewRef.current = data;
   }, []);
@@ -155,14 +156,11 @@ export function AppViewCacheProvider({ children }: { children: ReactNode }) {
   }, []);
   const writeLibrary = useCallback(
     (view: LibraryViewState, data: V2LibraryResponse) => {
-      ++libraryVersionRef.current;
-      ++reviewVersionRef.current; reviewRef.current = null;
-      libraryRef.current.clear();
-      libraryUpdatedRef.current.clear();
+      invalidateLearningViews();
       libraryRef.current.set(libraryUrl(view), data);
       libraryUpdatedRef.current.set(libraryUrl(view), Date.now());
     },
-    [],
+    [invalidateLearningViews],
   );
 
   const refreshAdminTraces = useCallback(async () => {
@@ -236,6 +234,12 @@ export function AppViewCacheProvider({ children }: { children: ReactNode }) {
   }, [refreshAdminTraces]);
 
   const preloadReview = useCallback(async () => {
+    // A speculative load must never supersede an explicit question selection.
+    if (readReview() || document.visibilityState === "hidden") return;
+    if (reviewRequestsRef.current.size) {
+      await Promise.allSettled(reviewRequestsRef.current.values());
+      return;
+    }
     try {
       await refreshReview({
         questionId: reviewRef.current?.question?.questionId,
@@ -243,15 +247,16 @@ export function AppViewCacheProvider({ children }: { children: ReactNode }) {
     } catch {
       // Preloading is opportunistic; the Review view reports refresh failures.
     }
-  }, [refreshReview]);
+  }, [readReview, refreshReview]);
 
   const preloadLibrary = useCallback(async () => {
+    if (readLibrary() || document.visibilityState === "hidden") return;
     try {
       await refreshLibrary(libraryViewRef.current);
     } catch {
       // Preloading is opportunistic; the Library view reports refresh failures.
     }
-  }, [refreshLibrary]);
+  }, [readLibrary, refreshLibrary]);
 
   const value = useMemo<AppViewCacheValue>(
     () => ({
