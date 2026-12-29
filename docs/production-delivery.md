@@ -35,6 +35,12 @@ database connections without TLS continue to use their existing configuration.
 
 ## Staging a prebuilt deployment
 
+The R2 build embeds the release ID in the Next.js server configuration.
+Keep runtime deployment ID lookup disabled for this build. A cached homepage
+can still work when dynamic routes fail to start. After promotion, check
+signed-out requests to both `/sign-in` and `/sign-up` for HTTP 200, the Clerk
+interface and no shared cache hits. Keep authentication and learner data private.
+
 Use **Actions → Production delivery → Run workflow → main** with **stage_prebuilt** selected to build and verify a Vercel deployment while production domains keep serving the live release. Leave the option clear for a production delivery.
 
 GitHub Actions seals the source maps from the exact Production build and removes them from the prebuilt deployment. The trusted shared upload job reads the central Sentry upload token from Infisical and confirms that Sentry processed the bundle before Production promotion. The build receives only public Sentry configuration.

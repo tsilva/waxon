@@ -20,7 +20,12 @@ async function injectServerDebugIds({ distDir }: { distDir: string }) {
 
 const nextConfig: NextConfig = {
   ...(process.env.NEXT_R2 === "true"
-    ? { assetPrefix: "https://assets-waxon.tsilva.eu/site-assets/next" }
+    ? {
+        assetPrefix: "https://assets-waxon.tsilva.eu/site-assets/next",
+        // The prebuilt server starts without NEXT_DEPLOYMENT_ID at runtime.
+        deploymentId: process.env.VERCEL_DEPLOYMENT_ID,
+        experimental: { runtimeServerDeploymentId: false },
+      }
     : {}),
   productionBrowserSourceMaps: handoffSourceMaps,
   ...(handoffSourceMaps ? { compiler: { runAfterProductionCompile: injectServerDebugIds } } : {}),
